@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARN MEVIN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --background-color: #f8f9fa;
+            --text-color: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+        
+        .input-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .input-section label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            min-height: 120px;
+            margin-bottom: 1rem;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.3);
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .submit-btn i {
+            margin-right: 0.5rem;
+        }
+        
+        .output-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        .error-message {
+            background-color: #fff5f5;
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: var(--border-radius);
+        }
+        
+        pre {
+            background: #f4f4f4;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            overflow: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
+        
+        .video-container {
+            width: 100%;
+            background: black;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-top: 56.25%; /* 16:9 aspect ratio */
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .audio-container {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background-color: #f4f4f4;
+            border-radius: var(--border-radius);
+        }
+        
+        .audio-container audio {
+            width: 100%;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .input-section, .output-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>LEARN MEVIN</h1>
+            <p>Transform your ideas into animated concepts</p>
+        </header>
+        
+        <section class="input-section">
+            <form method="POST">
+                <label for="query">
+                    <i class="fas fa-lightbulb"></i> Enter your topic or question for an animation:
+                </label>
+                <textarea id="query" name="query" rows="4" placeholder="e.g., How does gravity work? How do plants grow? What is quantum computing?" required></textarea>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-magic"></i> Generate Animation
+                </button>
+            </form>
+        </section>
+        
+        {% if error %}
+        <section class="output-section">
+            <h2 class="section-title">Error</h2>
+            <div class="error-message">
+                <pre>{{ error }}</pre>
+            </div>
+        </section>
+        {% endif %}
+        
+        {% if video %}
+        <section class="output-section">
+            <h2 class="section-title">Generated Animation</h2>
+            <div class="video-container">
+                <video controls>
+                    <source src="{{ url_for('static', filename=video) }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+        {% endif %}
+        
+        {% if audio %}
+        <section class="output-section">
+            <h2 class="section-title">Generated Audio Narration</h2>
+            <div class="audio-container">
+                <audio controls>
+                    <source src="{{ url_for('static', filename='audio/output.mp3') }}" type="audio/mp3">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+        </section>
+        {% endif %}
+        
+        {% if code %}
+        <section class="output-section">
+            <h2 class="section-title">Generated Code (Debug)</h2>
+            <pre>{{ code }}</pre>
+        </section>
+        {% endif %}
+        
+        <footer class="footer">
+            <p>© 2025 LEARN MEVIN | Bringing ideas to life through animation</p>
+        </footer>
+    </div>
+</body>
+</html>

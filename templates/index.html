@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARN MEVIN - Animated Concepts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+    <style>
+        :root {
+            --primary-color: #007AFF; /* A vibrant blue */
+            --primary-hover-color: #0056b3;
+            --secondary-color: #343a40; /* A deep charcoal */
+            --accent-color: #FF9500; /* A bright orange for emphasis */
+            --accent-hover-color: #cc7700;
+            --background-color: #f4f6f8; /* Light, cool gray */
+            --surface-color: #ffffff; /* For cards and sections */
+            --text-color: #212529; /* Darker text for better readability */
+            --text-light-color: #6c757d; /* For subtitles or less important text */
+            --border-color: #dee2e6;
+            --border-radius: 12px; /* Slightly larger for a softer look */
+            --box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            --box-shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.12);
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            padding: 0;
+            margin: 0;
+            transition: background-color 0.3s ease;
+        }
+        
+        .container {
+            max-width: 960px; /* Slightly narrower for better readability on wider screens */
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem; /* More vertical padding */
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), #005cb9); /* Gradient background */
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.3);
+        }
+        
+        .header h1 {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+        
+        .card { /* New base class for sections */
+            background-color: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2.5rem;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .card:hover {
+            /* box-shadow: var(--box-shadow-hover); */
+            /* transform: translateY(-3px); */ /* Subtle lift on hover for cards */
+        }
+        
+        .input-section label {
+            display: flex; /* Align icon and text */
+            align-items: center;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        .input-section label i {
+            margin-right: 0.75rem;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: var(--font-body);
+            min-height: 140px;
+            margin-bottom: 1.5rem;
+            resize: vertical;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.25);
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            border-radius: 50px; /* Pill shape */
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 122, 255, 0.2);
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--primary-hover-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 122, 255, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0px);
+            box-shadow: 0 2px 6px rgba(0, 122, 255, 0.2);
+        }
+        
+        .submit-btn i {
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block; /* To make border only as wide as text */
+        }
+        
+        .error-message {
+            background-color: #ffebee; /* Light red background */
+            border-left: 5px solid var(--accent-color);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: var(--border-radius);
+            color: #c62828; /* Darker red text */
+        }
+        
+        .error-message pre {
+            background-color: transparent; /* Inherit from parent */
+            border: none;
+            padding: 0;
+            color: inherit;
+            font-size: 0.95rem;
+            white-space: pre-wrap; /* Wrap long error messages */
+        }
+
+        pre {
+            background: #282c34; /* Dark background for code */
+            color: #abb2bf; /* Light gray text for code */
+            padding: 1.5rem;
+            border: 1px solid #212529;
+            border-radius: var(--border-radius);
+            overflow: auto;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre-wrap; /* Wrap if necessary, or pre for strict formatting */
+        }
+        
+        .video-container {
+            width: 100%;
+            background: black;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-top: 56.25%; /* 16:9 aspect ratio */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: var(--border-radius); /* If video itself needs rounded corners within container */
+        }
+        
+        .audio-container {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: #e9ecef; /* Lighter gray for audio player bg */
+            border-radius: var(--border-radius);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .audio-container audio {
+            width: 100%;
+            border-radius: var(--border-radius); /* Try to style if browser allows */
+        }
+
+        .audio-container audio::-webkit-media-controls-panel { /* Example for webkit */
+            background-color: #e9ecef;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem 1rem;
+            color: var(--text-light-color);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .header p {
+                font-size: 1.05rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .input-section label {
+                font-size: 1.1rem;
+            }
+            textarea {
+                min-height: 100px;
+            }
+
+            .submit-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+                width: 100%; /* Full width button on mobile */
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.9rem;
+            }
+             .header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>LEARN MEVIN</h1>
+            <p>Transform your ideas into animated concepts</p>
+        </header>
+        
+        <section class="input-section card"> 
+            <form method="POST">
+                <label for="query">
+                    <i class="fas fa-lightbulb"></i> Enter your topic or question:
+                </label>
+                <textarea id="query" name="query" rows="5" placeholder="e.g., How does gravity work? What are black holes? Explain photosynthesis..." required></textarea> 
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-rocket"></i> Generate Animation 
+                </button>
+            </form>
+        </section>
+        
+        
+        <section class="output-section card error-example" style="display: none;"> 
+            <h2 class="section-title">Error</h2>
+            <div class="error-message">
+                <pre>Example Error: Something went wrong during generation. Please try a different query or check the logs.</pre>
+            </div>
+        </section>
+     
+        <section class="output-section card video-example" style="display: none;"> 
+            <h2 class="section-title">Generated Animation</h2>
+            <div class="video-container">
+                <video controls poster="https://via.placeholder.com/1280x720.png/2c3e50/ffffff?text=Video+Preview"> 
+                     <source src="{{ url_for('static', filename=video) }}" type="video/mp4"> 
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"> 
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+        
+        <section class="output-section card audio-example" style="display: none;"> 
+            <h2 class="section-title">Generated Audio Narration</h2>
+            <div class="audio-container">
+                <audio controls>
+                     {# <source src="{{ url_for('static', filename='audio/output.mp3') }}" type="audio/mp3"> #}
+                    <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg"> 
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+        </section>
+       
+        <section class="output-section card code-example" style="display: none;"> 
+            <h2 class="section-title">Generated Code (Debug)</h2>
+            <pre><code># Example Python Code
+def hello_world():
+    print("Hello, Mevin!")
+
+# Call the function
+hello_world()
+
+# More lines to demonstrate scroll
+# ...
+# ...
+# ...
+# ...
+# End of code
+</code></pre>
+        </section>
+       
+
+        <!-- Static examples for visualizing the UI - remove or toggle display:none in production -->
+        <script>
+            // You can uncomment these lines to quickly see the sections
+            // document.querySelector('.error-example').style.display = 'block';
+            // document.querySelector('.video-example').style.display = 'block';
+            // document.querySelector('.audio-example').style.display = 'block';
+            // document.querySelector('.code-example').style.display = 'block';
+        </script>
+        
+        <footer class="footer">
+            <p>© 2025 LEARN MEVIN | Bringing ideas to life through animation</p>
+        </footer>
+    </div>
+</body>
+</html>
